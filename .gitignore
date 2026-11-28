@@ -3,4 +3,3 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 data/*.csv
-models/*.joblib

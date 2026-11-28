@@ -28,3 +28,12 @@ Logistic Regression.
 - data/ — исходные данные.
 - models/ — обученные модели.
 - reports/ — результаты экспериментов.
+
+## Оценка качества
+
+Модель оценивается по следующим метрикам:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score

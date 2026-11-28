@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import json
 import joblib
@@ -15,14 +14,13 @@ from sklearn.metrics import (
     accuracy_score,
     precision_score,
     recall_score,
-    f1_score,
-    roc_auc_score
+    f1_score
 )
 
 ROOT = Path(__file__).resolve().parent.parent
 
 DATA_PATH = ROOT / "data" / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
-MODEL_PATH = ROOT / "models" / "churn_model_v1_1.joblib"
+MODEL_PATH = ROOT / "models" / "churn_model_v1.joblib"
 REPORT_PATH = ROOT / "reports" / "metrics.json"
 
 MODEL_PATH.parent.mkdir(exist_ok=True)
@@ -93,15 +91,13 @@ X_train, X_test, y_train, y_test = train_test_split(
 model.fit(X_train, y_train)
 
 y_pred = model.predict(X_test)
-y_proba = model.predict_proba(X_test)[:, 1]
 
 metrics = {
-    "model_version": "1.1",
+    "model_version": "1.0",
     "accuracy": float(accuracy_score(y_test, y_pred)),
     "precision": float(precision_score(y_test, y_pred)),
     "recall": float(recall_score(y_test, y_pred)),
-    "f1": float(f1_score(y_test, y_pred)),
-    "roc_auc": float(roc_auc_score(y_test, y_proba))
+    "f1": float(f1_score(y_test, y_pred))
 }
 
 print(metrics)
